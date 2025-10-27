@@ -1,0 +1,994 @@
+{
+	"info": {
+		"_postman_id": "430d9307-44fe-422a-8358-23cc3da24865",
+		"name": "OklandV1.1",
+		"schema": "https://schema.getpostman.com/json/collection/v2.0.0/collection.json",
+		"_exporter_id": "43366925"
+	},
+	"item": [
+		{
+			"name": "Admin",
+			"item": [
+				{
+					"name": "CreateAdminDefult",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"username\": \"okland\",\n  \"email\": \"okland@okland.com\",\n  \"phone\": \"01100658003\",\n  \"password\": \"okland1234\",\n  \"role\": \"admin\",\n  \"createdBy\":\"\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": "http://92.112.181.199:3005/api/auth/signup"
+					},
+					"response": []
+				},
+				{
+					"name": "Sign in Admin",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"email\": \"okland@okland.com\",\n  \"password\": \"okland1234\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": "http://92.112.181.199:3005/api/auth/login"
+					},
+					"response": []
+				},
+				{
+					"name": "GetAllUsers",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": {
+								"token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY4ZTk3ZGU0M2NhYjEzNDljY2YxZGE0MiIsImlhdCI6MTc2MDEzMjU4MywiZXhwIjoxNzYwMjE4OTgzfQ.Yus798kLMR3E14Hyx_WwagHX08Z4s5pG01QeIaVGWe4"
+							}
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:3000/api/users",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"users"
+							],
+							"query": [
+								{
+									"key": "Authorization",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY4ZGVmYWY5MzNhNGZiNjJiMzM1MzgwNSIsImlhdCI6MTc1OTQ0Mzk4OCwiZXhwIjoxNzU5NTMwMzg4fQ.9XrcdptdvZ7dXr_Kz2ff_y3IAhOFL3IyppdzF_bYCWI",
+									"disabled": true
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "DeleteAdmin",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": {
+								"token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY4ZTk3ZGU0M2NhYjEzNDljY2YxZGE0MiIsImlhdCI6MTc2MDEzMjU4MywiZXhwIjoxNzYwMjE4OTgzfQ.Yus798kLMR3E14Hyx_WwagHX08Z4s5pG01QeIaVGWe4"
+							}
+						},
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "",
+								"type": "text",
+								"disabled": true
+							}
+						],
+						"url": "http://localhost:3000/api/users/68deffe133a4fb62b3353815"
+					},
+					"response": []
+				},
+				{
+					"name": "GetUserById",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": {
+								"token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY4ZTk3ZGU0M2NhYjEzNDljY2YxZGE0MiIsImlhdCI6MTc2MDEzMjU4MywiZXhwIjoxNzYwMjE4OTgzfQ.Yus798kLMR3E14Hyx_WwagHX08Z4s5pG01QeIaVGWe4"
+							}
+						},
+						"method": "GET",
+						"header": [],
+						"url": "http://localhost:3000/api/users/68deffe133a4fb62b3353815"
+					},
+					"response": []
+				},
+				{
+					"name": "UpdateIUsers",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": {
+								"token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY4ZGVmYWY5MzNhNGZiNjJiMzM1MzgwNSIsImlhdCI6MTc1OTQ0Mzk4OCwiZXhwIjoxNzU5NTMwMzg4fQ.9XrcdptdvZ7dXr_Kz2ff_y3IAhOFL3IyppdzF_bYCWI"
+							}
+						},
+						"method": "PATCH",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"username\":\"ali\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": "http://localhost:3000/api/users/68deffe133a4fb62b3353815"
+					},
+					"response": []
+				},
+				{
+					"name": "Logout",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": {
+								"token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY4ZGVmYWY5MzNhNGZiNjJiMzM1MzgwNSIsImlhdCI6MTc1OTUxMDU5MiwiZXhwIjoxNzU5NTk2OTkyfQ._6CVzblM6V5jb4u7RWEVEjUnX_2Z-SYB4UP9eQrh72M"
+							}
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"qrCode\": \"1fcc1bfd33561f04f070ae46bfba5bf1\",\n  \"username\": \"Customer Name\",\n  \"number\": \"warranty_number\",\n  \"invoice\": \"invoice_number\",\n  \"duration\": 12,\n  \"startDate\": \"2024-01-01\"\n}"
+						},
+						"url": "http://localhost:3000/api/auth/logout"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "User",
+			"item": [
+				{
+					"name": "SignUp User",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"username\": \"testuser\",\n  \"email\": \"test@example.com\",\n  \"phone\": \"+1234567890\",\n  \"password\": \"password123\",\n  \"role\": \"customer\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": "http://localhost:3000/api/auth/signup"
+					},
+					"response": []
+				},
+				{
+					"name": "SignIn User",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"email\": \"test@example.com\",\n  \"password\": \"password123\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": "http://localhost:3000/api/auth/login"
+					},
+					"response": []
+				},
+				{
+					"name": "LogOut",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": {
+								"token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY4ZGVmZmUxMzNhNGZiNjJiMzM1MzgxNSIsImlhdCI6MTc1OTUxMDU2MywiZXhwIjoxNzU5NTk2OTYzfQ.CKRINmx9nGznCQMFwUOFpCI351vlq9cqrwaKBLzCZO0"
+							}
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"qrCode\": \"1fcc1bfd33561f04f070ae46bfba5bf1\",\n  \"username\": \"Customer Name\",\n  \"number\": \"warranty_number\",\n  \"invoice\": \"invoice_number\",\n  \"duration\": 12,\n  \"startDate\": \"2024-01-01\"\n}"
+						},
+						"url": "http://localhost:3000/api/auth/logout"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Category",
+			"item": [
+				{
+					"name": "CreateCategory",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": {
+								"token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY4ZTk3ZGU0M2NhYjEzNDljY2YxZGE0MiIsImlhdCI6MTc2MDY2NTk4MCwiZXhwIjoxNzYwNzUyMzgwfQ.1gakzRrVEEzqR1kTnUJp-xLtBYg_ABmNuS3d4L8Wnss"
+							}
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Android\",\n    \"description\": \"Android Proudcts\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": "http://localhost:3005/api/categories"
+					},
+					"response": []
+				},
+				{
+					"name": "GetAllCategory",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": {
+								"token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY4ZTk3ZGU0M2NhYjEzNDljY2YxZGE0MiIsImlhdCI6MTc2MDY1NDM3MywiZXhwIjoxNzYwNzQwNzczfQ.l8DgKRQ2ybiCJPWe5vrmgqrbuE3OfhW0GHk0i-06ous"
+							}
+						},
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "name",
+									"value": "LED Light",
+									"type": "text"
+								},
+								{
+									"key": "watt",
+									"value": "10",
+									"type": "text"
+								},
+								{
+									"key": "lumen",
+									"value": "800 ",
+									"type": "text"
+								},
+								{
+									"key": "description",
+									"value": "test products",
+									"type": "text"
+								},
+								{
+									"key": "category",
+									"value": "lighting",
+									"type": "text"
+								},
+								{
+									"key": "image",
+									"type": "file",
+									"src": "/Users/osz/Desktop/UI&UX_Okland/1.jpeg"
+								}
+							]
+						},
+						"url": "http://localhost:3005/api/categories"
+					},
+					"response": []
+				},
+				{
+					"name": "GetCategoryBYID",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": {
+								"token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY4ZTk3ZGU0M2NhYjEzNDljY2YxZGE0MiIsImlhdCI6MTc2MDY2NTk4MCwiZXhwIjoxNzYwNzUyMzgwfQ.1gakzRrVEEzqR1kTnUJp-xLtBYg_ABmNuS3d4L8Wnss"
+							}
+						},
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "name",
+									"value": "LED Light",
+									"type": "text"
+								},
+								{
+									"key": "watt",
+									"value": "10",
+									"type": "text"
+								},
+								{
+									"key": "lumen",
+									"value": "800 ",
+									"type": "text"
+								},
+								{
+									"key": "description",
+									"value": "test products",
+									"type": "text"
+								},
+								{
+									"key": "category",
+									"value": "lighting",
+									"type": "text"
+								},
+								{
+									"key": "image",
+									"type": "file",
+									"src": "/Users/osz/Desktop/UI&UX_Okland/1.jpeg"
+								}
+							]
+						},
+						"url": "http://localhost:3005/api/categories/68f1a18b49700379a7f2fe83"
+					},
+					"response": []
+				},
+				{
+					"name": "GetCategoryProductByIdOrId",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": {
+								"token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY4ZTk3ZGU0M2NhYjEzNDljY2YxZGE0MiIsImlhdCI6MTc2MDY2NTk4MCwiZXhwIjoxNzYwNzUyMzgwfQ.1gakzRrVEEzqR1kTnUJp-xLtBYg_ABmNuS3d4L8Wnss"
+							}
+						},
+						"method": "GET",
+						"header": [],
+						"url": "http://localhost:3005/api/products/category/Android"
+					},
+					"response": []
+				},
+				{
+					"name": "UpdateCategory",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": {
+								"token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY4ZGVmYWY5MzNhNGZiNjJiMzM1MzgwNSIsImlhdCI6MTc1OTQ5ODI2NSwiZXhwIjoxNzU5NTg0NjY1fQ.9BhokIW4W51zn1oYjhp3nQZUloaq-IS8RDCqE-Hendc"
+							}
+						},
+						"method": "PATCH",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "\n{\n  \"name\": \"الاسم الجديد\",\n  \"description\": \"الوصف الجديد\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": "http://localhost:3000/api/categories/68dfd03b567a0170c9bb6983"
+					},
+					"response": []
+				},
+				{
+					"name": "DeleteCategory",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": {
+								"token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY4ZGVmYWY5MzNhNGZiNjJiMzM1MzgwNSIsImlhdCI6MTc1OTQ0Mzk4OCwiZXhwIjoxNzU5NTMwMzg4fQ.9XrcdptdvZ7dXr_Kz2ff_y3IAhOFL3IyppdzF_bYCWI"
+							}
+						},
+						"method": "DELETE",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "name",
+									"value": "LED Light",
+									"type": "text"
+								},
+								{
+									"key": "watt",
+									"value": "10",
+									"type": "text"
+								},
+								{
+									"key": "lumen",
+									"value": "800 ",
+									"type": "text"
+								},
+								{
+									"key": "description",
+									"value": "test products",
+									"type": "text"
+								},
+								{
+									"key": "category",
+									"value": "lighting",
+									"type": "text"
+								},
+								{
+									"key": "image",
+									"type": "file",
+									"src": "/Users/osz/Desktop/UI&UX_Okland/1.jpeg"
+								}
+							]
+						},
+						"url": "http://localhost:3000/api/categories/68df1d3ddeea515bb6cacdff"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Proudacts",
+			"item": [
+				{
+					"name": "CreateProudcts",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": {
+								"token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY4ZTk3ZGU0M2NhYjEzNDljY2YxZGE0MiIsImlhdCI6MTc2MDY1NDM3MywiZXhwIjoxNzYwNzQwNzczfQ.l8DgKRQ2ybiCJPWe5vrmgqrbuE3OfhW0GHk0i-06ous"
+							}
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "name",
+									"value": "Andriod car",
+									"type": "text"
+								},
+								{
+									"key": "watt",
+									"value": "1022",
+									"type": "text"
+								},
+								{
+									"key": "lumen",
+									"value": "82",
+									"type": "text"
+								},
+								{
+									"key": "description",
+									"value": " car andriod",
+									"type": "text"
+								},
+								{
+									"key": "category",
+									"value": "68f1a18b49700379a7f2fe83",
+									"type": "text"
+								},
+								{
+									"key": "image",
+									"type": "file",
+									"src": "/Users/osz/Desktop/UI&UX_Okland/10.jpeg"
+								}
+							]
+						},
+						"url": "http://localhost:3005/api/products"
+					},
+					"response": []
+				},
+				{
+					"name": "GetAllProducts",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": {
+								"token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY4ZGVmYWY5MzNhNGZiNjJiMzM1MzgwNSIsImlhdCI6MTc1OTQ0Mzk4OCwiZXhwIjoxNzU5NTMwMzg4fQ.9XrcdptdvZ7dXr_Kz2ff_y3IAhOFL3IyppdzF_bYCWI"
+							}
+						},
+						"method": "GET",
+						"header": [],
+						"url": "http://localhost:3000/api/products"
+					},
+					"response": []
+				},
+				{
+					"name": "GetProductsById",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": {
+								"token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY4ZGVmYWY5MzNhNGZiNjJiMzM1MzgwNSIsImlhdCI6MTc1OTQ0Mzk4OCwiZXhwIjoxNzU5NTMwMzg4fQ.9XrcdptdvZ7dXr_Kz2ff_y3IAhOFL3IyppdzF_bYCWI"
+							}
+						},
+						"method": "GET",
+						"header": [],
+						"url": "http://localhost:3000/api/products/68df1df9deea515bb6cace0a"
+					},
+					"response": []
+				},
+				{
+					"name": "UpdateProducts",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": {
+								"token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY4ZGVmYWY5MzNhNGZiNjJiMzM1MzgwNSIsImlhdCI6MTc1OTQ0Mzk4OCwiZXhwIjoxNzU5NTMwMzg4fQ.9XrcdptdvZ7dXr_Kz2ff_y3IAhOFL3IyppdzF_bYCWI"
+							}
+						},
+						"method": "PATCH",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Updated sex Light\",\n    \"watt\": 15\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": "http://localhost:3000/api/products/68df1df9deea515bb6cace0a"
+					},
+					"response": []
+				},
+				{
+					"name": "DeleteProducts",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": {
+								"token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY4ZGVmYWY5MzNhNGZiNjJiMzM1MzgwNSIsImlhdCI6MTc1OTQ0Mzk4OCwiZXhwIjoxNzU5NTMwMzg4fQ.9XrcdptdvZ7dXr_Kz2ff_y3IAhOFL3IyppdzF_bYCWI"
+							}
+						},
+						"method": "DELETE",
+						"header": [],
+						"url": "http://localhost:3000/api/products/68df1df9deea515bb6cace0a"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Models",
+			"item": [
+				{
+					"name": "CreateModelsAndQrForPrint",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": {
+								"token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY4ZTk3ZGU0M2NhYjEzNDljY2YxZGE0MiIsImlhdCI6MTc2MDY1NDM3MywiZXhwIjoxNzYwNzQwNzczfQ.l8DgKRQ2ybiCJPWe5vrmgqrbuE3OfhW0GHk0i-06ous"
+							}
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Model 109\",\n    \"product\": \"68f174bbe2cf48d5580912b1\",\n    \"quantity\": 100\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": "http://localhost:3005/api/models/"
+					},
+					"response": []
+				},
+				{
+					"name": "GetModesById",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": {
+								"token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY4ZGVmYWY5MzNhNGZiNjJiMzM1MzgwNSIsImlhdCI6MTc1OTQ0Mzk4OCwiZXhwIjoxNzU5NTMwMzg4fQ.9XrcdptdvZ7dXr_Kz2ff_y3IAhOFL3IyppdzF_bYCWI"
+							}
+						},
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Model A\",\n    \"product\": \"68df1d7bdeea515bb6cace04\",\n    \"quantity\": 100\n}"
+						},
+						"url": "http://localhost:3000/api/models"
+					},
+					"response": []
+				},
+				{
+					"name": "UpdateModels",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": {
+								"token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY4ZGVmYWY5MzNhNGZiNjJiMzM1MzgwNSIsImlhdCI6MTc1OTQ0Mzk4OCwiZXhwIjoxNzU5NTMwMzg4fQ.9XrcdptdvZ7dXr_Kz2ff_y3IAhOFL3IyppdzF_bYCWI"
+							}
+						},
+						"method": "PATCH",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Updated Model A\",\n    \"quantity\": 150\n}\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": "http://localhost:3000/api/models/68df2240c9eb163b94e2ce11"
+					},
+					"response": []
+				},
+				{
+					"name": "GetAllModels",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": {
+								"token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY4ZTk3ZGU0M2NhYjEzNDljY2YxZGE0MiIsImlhdCI6MTc2MDY1NDM3MywiZXhwIjoxNzYwNzQwNzczfQ.l8DgKRQ2ybiCJPWe5vrmgqrbuE3OfhW0GHk0i-06ous"
+							}
+						},
+						"method": "GET",
+						"header": [],
+						"url": "http://localhost:3005/api/models"
+					},
+					"response": []
+				},
+				{
+					"name": "DeleteModels",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": {
+								"token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY4ZGVmYWY5MzNhNGZiNjJiMzM1MzgwNSIsImlhdCI6MTc1OTQ0Mzk4OCwiZXhwIjoxNzU5NTMwMzg4fQ.9XrcdptdvZ7dXr_Kz2ff_y3IAhOFL3IyppdzF_bYCWI"
+							}
+						},
+						"method": "DELETE",
+						"header": [],
+						"url": "http://localhost:3000/api/models/68df2240c9eb163b94e2ce11"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "QrModels",
+			"item": [
+				{
+					"name": "VeryQr",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": {
+								"token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY4ZTk3ZGU0M2NhYjEzNDljY2YxZGE0MiIsImlhdCI6MTc2MDY1NDM3MywiZXhwIjoxNzYwNzQwNzczfQ.l8DgKRQ2ybiCJPWe5vrmgqrbuE3OfhW0GHk0i-06ous"
+							}
+						},
+						"method": "GET",
+						"header": [],
+						"url": "http://localhost:3005/api/models/verify-qr/015a1b907d847efabdfa5cf1358cc610"
+					},
+					"response": []
+				},
+				{
+					"name": "PrintQrCode",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": {
+								"token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY4ZTk3ZGU0M2NhYjEzNDljY2YxZGE0MiIsImlhdCI6MTc2MDY1NDM3MywiZXhwIjoxNzYwNzQwNzczfQ.l8DgKRQ2ybiCJPWe5vrmgqrbuE3OfhW0GHk0i-06ous"
+							}
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"qrCodes\": \"32cca369d6215e74530c8ace85966bd4\"\n  \n}\n\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3005/api/models/print-qr",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3005",
+							"path": [
+								"api",
+								"models",
+								"print-qr"
+							],
+							"query": [
+								{
+									"key": "Authorization",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY4ZGVmYWY5MzNhNGZiNjJiMzM1MzgwNSIsImlhdCI6MTc1OTQ0Mzk4OCwiZXhwIjoxNzU5NTMwMzg4fQ.9XrcdptdvZ7dXr_Kz2ff_y3IAhOFL3IyppdzF_bYCWI",
+									"disabled": true
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Warrnty",
+			"item": [
+				{
+					"name": "Create warrantiesByUser",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": {
+								"token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY4ZGVmYWY5MzNhNGZiNjJiMzM1MzgwNSIsImlhdCI6MTc1OTQ0Mzk4OCwiZXhwIjoxNzU5NTMwMzg4fQ.9XrcdptdvZ7dXr_Kz2ff_y3IAhOFL3IyppdzF_bYCWI"
+							}
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "username",
+									"value": "Mohaned Ashraf",
+									"type": "text"
+								},
+								{
+									"key": "number",
+									"value": "01100658003",
+									"type": "text"
+								},
+								{
+									"key": "invoice",
+									"value": "1",
+									"type": "text"
+								},
+								{
+									"key": "model",
+									"value": "68dfeaa17fd787ca9b7ebcd0",
+									"type": "text"
+								},
+								{
+									"key": "qrCode",
+									"value": "dad33c04fb6154acf19384875491bb6a",
+									"type": "text"
+								},
+								{
+									"key": "startDate",
+									"value": "2025-09-03",
+									"type": "text"
+								},
+								{
+									"key": "duration",
+									"value": "365",
+									"type": "text"
+								},
+								{
+									"key": "invoiceImage",
+									"type": "file",
+									"src": "/Users/osz/Desktop/UI&UX_Okland/13.jpeg"
+								}
+							]
+						},
+						"url": "http://localhost:3000/api/warranties/"
+					},
+					"response": []
+				},
+				{
+					"name": "CreatWarrantyByAdminOrOwnarShip",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": {
+								"token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY4ZTk3ZGU0M2NhYjEzNDljY2YxZGE0MiIsImlhdCI6MTc2MDY1NDM3MywiZXhwIjoxNzYwNzQwNzczfQ.l8DgKRQ2ybiCJPWe5vrmgqrbuE3OfhW0GHk0i-06ous"
+							}
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "multipart/form-data",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "qrCode",
+									"value": "1be5810cb30ec511ddedc1a6232c349d",
+									"type": "text"
+								},
+								{
+									"key": "username",
+									"value": "mohaned",
+									"type": "text"
+								},
+								{
+									"key": "number",
+									"value": "01100658009",
+									"type": "text"
+								},
+								{
+									"key": "invoice",
+									"value": "cairo",
+									"type": "text"
+								},
+								{
+									"key": "invoiceImage",
+									"type": "file",
+									"src": "/Users/osz/Desktop/UI&UX_Okland/3.jpeg"
+								}
+							]
+						},
+						"url": "http://localhost:3005/api/warranties"
+					},
+					"response": []
+				},
+				{
+					"name": "GetAllwarranties",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": {
+								"token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY4ZTk3ZGU0M2NhYjEzNDljY2YxZGE0MiIsImlhdCI6MTc2MDY1NDM3MywiZXhwIjoxNzYwNzQwNzczfQ.l8DgKRQ2ybiCJPWe5vrmgqrbuE3OfhW0GHk0i-06ous"
+							}
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": ""
+						},
+						"url": "http://localhost:3005/api/warranties/"
+					},
+					"response": []
+				},
+				{
+					"name": "GetWarrentyById",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": {
+								"token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY4ZGVmYWY5MzNhNGZiNjJiMzM1MzgwNSIsImlhdCI6MTc1OTQ0Mzk4OCwiZXhwIjoxNzU5NTMwMzg4fQ.9XrcdptdvZ7dXr_Kz2ff_y3IAhOFL3IyppdzF_bYCWI"
+							}
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"qrCode\": \"1fcc1bfd33561f04f070ae46bfba5bf1\",\n  \"username\": \"Customer Name\",\n  \"number\": \"warranty_number\",\n  \"invoice\": \"invoice_number\",\n  \"duration\": 12,\n  \"startDate\": \"2024-01-01\"\n}"
+						},
+						"url": "http://localhost:3000/api/warranties/68dfeee04bca8aac49e0ed6a"
+					},
+					"response": []
+				},
+				{
+					"name": "DeleteWarranty",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": {
+								"token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY4ZGVmYWY5MzNhNGZiNjJiMzM1MzgwNSIsImlhdCI6MTc1OTQ0Mzk4OCwiZXhwIjoxNzU5NTMwMzg4fQ.9XrcdptdvZ7dXr_Kz2ff_y3IAhOFL3IyppdzF_bYCWI"
+							}
+						},
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"qrCode\": \"1fcc1bfd33561f04f070ae46bfba5bf1\",\n  \"username\": \"Customer Name\",\n  \"number\": \"warranty_number\",\n  \"invoice\": \"invoice_number\",\n  \"duration\": 12,\n  \"startDate\": \"2024-01-01\"\n}"
+						},
+						"url": "http://localhost:3000/api/warranties/68dfeee04bca8aac49e0ed6a"
+					},
+					"response": []
+				}
+			]
+		}
+	]
+}
